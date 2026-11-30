@@ -1,0 +1,56 @@
+#!/bin/sh
+
+APP_NAME="Gradle"
+APP_BASE_NAME=`basename "$0"`
+
+DEFAULT_JVM_OPTS="-Xmx64m -Xms64m"
+
+PRG="$0"
+while [ -h "$PRG" ] ; do
+    ls=`ls -ld "$PRG"`
+    link=`expr "$ls" : '.*-> \(.*\)$'`
+    if expr "$link" : '/.*' > /dev/null; then
+        PRG="$link"
+    else
+        PRG=`dirname "$PRG"`"/$link"
+    fi
+done
+SAVED="`pwd`"
+cd "`dirname \"$PRG\"`/" >/dev/null
+APP_HOME="`pwd -P`"
+cd "$SAVED" >/dev/null
+
+WRAPPER_JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+# Auto-download gradle-wrapper.jar jika tidak ada
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "gradle-wrapper.jar not found. Downloading..."
+    mkdir -p "$APP_HOME/gradle/wrapper"
+    if command -v curl > /dev/null 2>&1; then
+        curl -fsSL -o "$WRAPPER_JAR" \
+            "https://raw.githubusercontent.com/gradle/gradle/v8.4.0/gradle/wrapper/gradle-wrapper.jar" 2>/dev/null \
+        || curl -fsSL -o "$WRAPPER_JAR" \
+            "https://github.com/gradle/gradle/releases/download/v8.4.0/gradle-8.4-bin.zip" 2>/dev/null
+    elif command -v wget > /dev/null 2>&1; then
+        wget -q -O "$WRAPPER_JAR" \
+            "https://raw.githubusercontent.com/gradle/gradle/v8.4.0/gradle/wrapper/gradle-wrapper.jar" 2>/dev/null
+    fi
+    if [ ! -f "$WRAPPER_JAR" ]; then
+        echo "ERROR: Could not download gradle-wrapper.jar" >&2
+        exit 1
+    fi
+    echo "gradle-wrapper.jar downloaded successfully."
+fi
+
+CLASSPATH="$WRAPPER_JAR"
+
+JAVACMD='java'
+if [ -n "$JAVA_HOME" ] ; then
+    JAVACMD="$JAVA_HOME/bin/java"
+fi
+
+exec "$JAVACMD" $DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS \
+    "-Dorg.gradle.appname=$APP_BASE_NAME" \
+    -classpath "$CLASSPATH" \
+    org.gradle.wrapper.GradleWrapperMain \
+    "$@"
