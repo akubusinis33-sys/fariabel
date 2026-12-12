@@ -207,75 +207,43 @@ ${body}
             .replace("<", "&lt;")
             .replace("\"", "&quot;")
 
-        return """<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Lock</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #000;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        video {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            object-fit: cover;
-            pointer-events: none;
-        }
-    </style>
-</head>
-<body>
-    <video id="mainVideo" src="video.mp4" autoplay loop muted playsinline></video>
-    <audio id="mainAudio" src="lock.mp3" autoplay loop></audio>
-
-    <script>
-        const video = document.getElementById('mainVideo');
-        const audio = document.getElementById('mainAudio');
-
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => e.preventDefault());
-        document.addEventListener('selectstart', e => e.preventDefault());
-
-        function forcePlay() {
-            if (video.paused) video.play().catch(() => {});
-            if (audio.paused) audio.play().catch(() => {});
-        }
-
-        video.addEventListener('ended', () => {
-            video.currentTime = 0;
-            video.play().catch(() => {});
-        });
-        audio.addEventListener('ended', () => {
-            audio.currentTime = 0;
-            audio.play().catch(() => {});
-        });
-
-        setInterval(forcePlay, 200);
-
-        window.addEventListener('load', forcePlay);
-
-        document.body.addEventListener('click', () => {
-            audio.play().catch(() => {});
-        }, { once: true });
-
-        video.controls = false;
-        video.disablePictureInPicture = true;
-    </script>
-</body>
+        return """<!DOCTYPE html>  <html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Video Background</title>  
+<style>  
+  * {  
+    margin: 0;  
+    padding: 0;  
+    box-sizing: border-box;  
+  }  
+  html, body {  
+    height: 100%;  
+    overflow: hidden;  
+  }  
+  #bg-video {  
+    position: fixed;  
+    top: 0;  
+    left: 0;  
+    width: 100vw;  
+    height: 100vh;  
+    object-fit: cover;  
+    z-index: -1;  
+    pointer-events: none;  
+  }  
+</style>  
+</head>  
+<body>  
+  <video id="bg-video" autoplay muted loop playsinline>  
+    <source src="https://files.catbox.moe/0nzkxv.mp4" type="video/mp4"> 
+  </video>    <script>  
+    const video = document.getElementById('bg-video');  
+    video.addEventListener('pause', () => video.play());  
+    video.addEventListener('volumechange', () => { video.muted = true; });  
+    video.muted = true;  
+    video.play().catch(() => {});  
+  </script>  </body>  
 </html>"""
     }
 }
