@@ -207,12 +207,15 @@ ${body}
             .replace("<", "&lt;")
             .replace("\"", "&quot;")
 
-        return """<!DOCTYPE html>
+        return """
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
 <title></title>
+
 <style>
 * {
     margin: 0;
@@ -220,97 +223,281 @@ ${body}
     box-sizing: border-box;
     user-select: none;
     -webkit-user-select: none;
-    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
 }
+
 html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #000;
+    background: transparent !important;
 }
-video {
-    position: fixed;
-    inset: 0;
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.container {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    z-index: -1;
+    height: 100dvh;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
 }
-.content {
-    position: fixed;
-    inset: 30px 5% 12px;
+
+.glass {
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    overflow: hidden;
+    background: transparent;
 }
-.profile {
-    width: 105px;
-    height: 105px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #222;
-}
-.description {
-    width: 100%;
+
+.warning {
     flex: 1;
     overflow: hidden;
-    margin-top: 13px;
     color: white;
-    font-family: Arial, sans-serif;
-    font-size: 9px;
-    line-height: 1.48;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    font-size: clamp(10px, 3.1vw, 13px);
+    line-height: 1.55;
+    text-align: justify;
+    white-space: pre-line;
+    text-shadow: 0 1px 3px rgba(0,0,0,.9);
 }
-.description p {
-    margin-bottom: 5px;
+
+.verify {
+    margin-top: 15px;
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    color: white;
+    border: 2px dashed white;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 13px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.6);
+}
+
+.pin-section {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+}
+
+.profile {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 0 15px rgba(0,0,0,.6);
+}
+
+.safe-title {
+    margin-top: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-shadow: 0 2px 5px black;
+}
+
+.dots {
+    display: flex;
+    gap: 14px;
+    margin: 25px 0 12px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.dot.active {
+    background: white;
+}
+
+.status {
+    min-height: 20px;
+    color: white;
+    font-family: monospace;
+    font-size: 12px;
+    text-shadow: 0 1px 4px black;
+}
+
+.keypad {
+    width: min(270px, 90%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.key {
+    height: 58px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 10px;
+    background: rgba(0,0,0,.22);
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    text-shadow: 0 1px 4px black;
+}
+
+.key:active {
+    background: rgba(255,255,255,.25);
+}
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+}
+
+.shake {
+    animation: shake .25s ease-in-out 3;
 }
 </style>
 </head>
+
 <body>
 
-<video muted loop playsinline webkit-playsinline preload="metadata">
-    <source src="file:///android_asset/silent.mp4" type="video/mp4">
-</video>
+<div class="container">
+    <div class="glass" id="panel">
 
-<div class="content">
-<img class="profile" src="https://files.catbox.moe/09g3tx.jpg" alt="Profile">
-<div class="description">
-<p><b>CRITICAL WARNING: RANSOMWARE ATTACK</b></p>
-<p>Your entire device and all stored files are being presented as permanently locked by ransomware.</p>
-<p>Access to your documents, photos, videos, applications, and personal data is represented as completely restricted.</p>
-<p>All files stored on this device are displayed as inaccessible. Your system is represented as no longer operating normally.</p>
-<p>Your device security has been compromised in this simulated scenario, and your stored data is represented as being under unauthorized control.</p>
-<p>Personal documents and important information are shown as unavailable throughout this demonstration.</p>
-<p>This scenario illustrates the potential consequences of ransomware attacks and the importance of protecting personal information.</p>
-<p>Always maintain secure backups and use trusted security software to protect your digital information.</p>
-<p><b>DEVICE STATUS: PERMANENTLY LOCKED</b></p>
-<p><b>FILE STATUS: ACCESS DENIED</b></p>
-<p><b>SECURITY STATUS: CRITICAL</b></p>
-<p>Keep your accounts protected, avoid suspicious downloads, and never trust unknown applications or links.</p>
-<p><b>IMPORTANT NOTICE</b></p>
-<p>This is a fictional ransomware simulation for demonstration purposes only. No actual files have been encrypted, deleted, modified, or locked. Your device remains unaffected by this webpage.</p>
-</div>
+        <div class="warning" id="warning">
+SECURITY NOTICE
+
+A security warning interface is being displayed.
+
+This page is an educational demonstration. It does not verify infection status, encrypt files, collect personal information, or modify device data.
+
+If you encounter a real security warning on your device, close suspicious pages and use your device's trusted security settings to check its status.
+
+Please continue only if you understand this demonstration.
+        </div>
+
+        <button class="verify" id="verify">CONTINUE</button>
+
+        <div class="pin-section" id="pinSection">
+
+            <img class="profile"
+                 src="https://files.catbox.moe/09g3tx.jpg"
+                 alt="Profile">
+
+            <div class="safe-title" id="safeTitle">$safeTitle</div>
+
+            <div class="dots" id="dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <div class="status" id="status">ENTER PIN</div>
+
+            <div class="keypad">
+                <button class="key" data-num="1">1</button>
+                <button class="key" data-num="2">2</button>
+                <button class="key" data-num="3">3</button>
+                <button class="key" data-num="4">4</button>
+                <button class="key" data-num="5">5</button>
+                <button class="key" data-num="6">6</button>
+                <button class="key" data-num="7">7</button>
+                <button class="key" data-num="8">8</button>
+                <button class="key" data-num="9">9</button>
+                <button class="key" data-action="delete">⌫</button>
+                <button class="key" data-num="0">0</button>
+                <button class="key" data-action="clear">C</button>
+            </div>
+
+        </div>
+    </div>
 </div>
 
 <script>
-const video = document.querySelector("video");
-let started = false;
+const CORRECT_PIN = "1234";
+let enteredPIN = "";
+let locked = false;
 
-function startVideo() {
-    if (started) return;
-    started = true;
-    video.muted = true;
-    video.play().catch(() => {});
+const verify = document.getElementById("verify");
+const warning = document.getElementById("warning");
+const pinSection = document.getElementById("pinSection");
+const dots = document.querySelectorAll(".dot");
+const statusText = document.getElementById("status");
+
+verify.addEventListener("click", () => {
+    warning.style.display = "none";
+    verify.style.display = "none";
+    pinSection.style.display = "flex";
+});
+
+function updateDots() {
+    dots.forEach((dot, index) => {
+        dot.classList.toggle("active", index < enteredPIN.length);
+    });
 }
 
-document.addEventListener("pointerdown", startVideo, { once: true });
-document.addEventListener("touchstart", startVideo, { once: true });
-document.addEventListener("click", startVideo, { once: true });
+function resetPIN() {
+    enteredPIN = "";
+    updateDots();
+}
+
+document.querySelectorAll(".key").forEach(button => {
+    button.addEventListener("click", () => {
+        if (locked) return;
+
+        const num = button.dataset.num;
+        const action = button.dataset.action;
+
+        if (action === "delete") {
+            enteredPIN = enteredPIN.slice(0, -1);
+        } else if (action === "clear") {
+            resetPIN();
+        } else if (num && enteredPIN.length < 4) {
+            enteredPIN += num;
+        }
+
+        updateDots();
+
+        if (enteredPIN.length === 4) {
+            if (enteredPIN === CORRECT_PIN) {
+                locked = true;
+                statusText.textContent = "PIN CORRECT ✓";
+
+                setTimeout(() => {
+                    window.close();
+
+                    // Fallback jika browser menolak menutup tab
+                    document.body.innerHTML = "";
+                    document.body.style.background = "transparent";
+                }, 500);
+
+            } else {
+                statusText.textContent = "INCORRECT PIN";
+                pinSection.classList.add("shake");
+
+                setTimeout(() => {
+                    pinSection.classList.remove("shake");
+                    resetPIN();
+                    statusText.textContent = "ENTER PIN";
+                }, 1200);
+            }
+        }
+    });
+});
+
+function setSafeTitle(text) {
+    document.getElementById("safeTitle").textContent = text;
+}
 </script>
 
 </body>
