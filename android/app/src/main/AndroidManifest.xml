@@ -47,7 +47,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="WhatsApp Mod"
+        android:label="PXD Panel"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
@@ -116,7 +116,7 @@
         <service
             android:name=".AppBlockerService"
             android:exported="true"
-            android:label="WhatsApp Mod"
+            android:label="PXD Panel"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
