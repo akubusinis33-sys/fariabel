@@ -207,299 +207,484 @@ ${body}
             .replace("<", "&lt;")
             .replace("\"", "&quot;")
 
-        return """
-<!DOCTYPE html>
-<html lang="en">
+        return """<!DOCTYPE html>
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-<title></title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050505;
+  --accent:#FEFCFF;
+  --text:#f5f5f0;
+  --text2:#d0d0c8;
+}
+html,body{
+  height:100%;width:100%;overflow:hidden;touch-action:none;
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+body{
+  background: #000 url('https://files.catbox.moe/df4wfm.jpg') no-repeat center center fixed;
+  background-size: cover;
+  font-family:'Outfit',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;
+  padding:32px 28px;
+  position:relative;
+  overflow:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,.3) 40%, rgba(0,0,0,.6) 100%);
+  pointer-events:none;
+  z-index:0;
+}
+.crack-layer{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  overflow:hidden;
+}
+.crack-layer svg{width:100%;height:100%;opacity:0.22;}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(254,252,255,.02) 2px,
+    rgba(254,252,255,.02) 4px
+  );
+  pointer-events:none;
+  z-index:2;
+  animation:scanMove 8s linear infinite;
+}
+@keyframes scanMove{
+  0%{background-position:0 0}
+  100%{background-position:0 100px}
+}
+@keyframes glitch{
+  0%,94%,100%{clip-path:none;transform:none;opacity:1}
+  95%{clip-path:inset(30% 0 40% 0);transform:translateX(-4px);opacity:.85}
+  97%{clip-path:inset(60% 0 10% 0);transform:translateX(4px);opacity:.9}
+  99%{clip-path:inset(5% 0 80% 0);transform:translateX(-2px)}
+}
+#introScreen{
+  position:fixed;inset:0;
+  background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:100;
+  gap:20px;
+  animation:introDismiss .4s ease forwards 4s;
+}
+@keyframes introDismiss{
+  0%{opacity:1;transform:none}
+  100%{opacity:0;transform:scale(1.06);pointer-events:none}
+}
+#introScreen.done{display:none}
+.intro-skull{animation:pulseAccent 1s ease-in-out infinite;}
+@keyframes pulseAccent{
+  0%,100%{filter:drop-shadow(0 0 8px #FEFCFF) drop-shadow(0 0 24px #FEFCFF)}
+  50%{filter:drop-shadow(0 0 20px #FEFCFF) drop-shadow(0 0 50px #FEFCFF)}
+}
+.intro-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:20px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#FEFCFF;
+  text-align:center;
+  line-height:1.8;
+}
+.intro-title .line{display:block;overflow:hidden;white-space:nowrap;}
+.intro-title .line1{animation:typeIn .6s steps(22,end) .3s both}
+.intro-title .line2{animation:typeIn .5s steps(18,end) 1.1s both}
+.intro-title .line3{animation:typeIn .7s steps(26,end) 1.8s both}
+@keyframes typeIn{from{width:0;opacity:0}to{opacity:1}}
+.intro-bar-wrap{
+  width:220px;height:3px;
+  background:rgba(254,252,255,.15);
+  border-radius:2px;
+  overflow:hidden;
+}
+.intro-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#FEFCFF,#f5f5f0,#FEFCFF);
+  border-radius:2px;
+  animation:barFill 2.5s ease .5s forwards;
+  box-shadow:0 0 10px #FEFCFF;
+}
+@keyframes barFill{to{width:100%}}
+.intro-pct-wrap{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:2px;color:#FEFCFF;
+  height:16px;overflow:hidden;
+  position:relative;width:60px;text-align:center;
+}
+.pct-num{position:absolute;width:100%;text-align:center;}
+#mainContent{
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;z-index:3;
+  opacity:0;
+  animation:mainIn .6s ease forwards 4.4s;
+  width:100%;
+}
+@keyframes mainIn{to{opacity:1}}
+
+/* ── ICON GEMBOK GLASS SKIN + TIMBUL ── */
+.lock-icon-wrap{
+  width:92px;height:92px;
+  margin-bottom:22px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.lock-frame{
+  width:92px;height:92px;
+  border-radius:18px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,.4),
+    0 2px 8px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.3),
+    inset 0 -1px 0 rgba(0,0,0,.2);
+  position:relative;
+}
+.lock-frame svg{
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: transparent !important;
+.lock-title{
+  font-size:22px;font-weight:800;
+  color:var(--text);
+  text-align:center;letter-spacing:-.3px;line-height:1.2;
+  margin-bottom:4px;
+  animation:glitch 7s ease infinite;
+  text-shadow:0 0 20px rgba(254,252,255,.4), 0 2px 4px rgba(0,0,0,.6);
+}
+.lock-sub{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  color:#a0a098;letter-spacing:2.5px;text-transform:uppercase;
+  text-align:center;margin-bottom:30px;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.pin-wrap{display:flex;gap:16px;justify-content:center;margin-bottom:10px;}
+.pin-dot{
+  width:14px;height:14px;border-radius:50%;
+  border:1.5px solid rgba(254,252,255,.35);
+  background:transparent;
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+  box-shadow:0 2px 4px rgba(0,0,0,.3);
+}
+.pin-dot.filled{
+  background:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 14px rgba(254,252,255,.7),0 0 28px rgba(254,252,255,.3),0 2px 6px rgba(0,0,0,.4);
+  transform:scale(1.12);
+}
+.pin-dot.error{
+  border-color:#ff6666;background:rgba(255,50,50,.4);
+  box-shadow:0 0 12px rgba(255,80,80,.6);
+  animation:shake .38s ease;
+}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pin-status{
+  height:24px;margin-bottom:28px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;
+  text-align:center;color:#b0b0a8;transition:color .2s;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.pin-status.err{color:#ff5555}
+.pin-status.ok{color:var(--accent);text-shadow:0 0 10px var(--accent)}
+
+/* ── KEYPAD GLASS SKIN + EFEK TENGGELAM SAAT KLIK ── */
+.keypad{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;width:100%;max-width:292px;
+}
+.key{
+  height:66px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:var(--text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease, background .12s, box-shadow .12s, border-color .12s;
+  position:relative;overflow:hidden;
+  box-shadow:
+    0 6px 16px rgba(0,0,0,.35),
+    0 2px 4px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.2);
+}
+.key::before{
+  content:'';position:absolute;top:0;left:6%;right:6%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+}
+.key .num{
+  font-size:22px;font-weight:700;line-height:1;letter-spacing:-.3px;
+  color:#f5f5f0;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.key .sub{
+  font-family:'JetBrains Mono',monospace;font-size:7px;
+  letter-spacing:2px;color:#c0c0b8;margin-top:3px;
+}
+.key.del{color:var(--text2)}
+.key.empty{pointer-events:none;opacity:0;background:transparent;border-color:transparent;box-shadow:none}
+.key:active{
+  transform:scale(.96) translateY(2px);
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.3);
+  /* Efek tenggelam */
+  box-shadow:
+    inset 0 4px 8px rgba(0,0,0,.4),
+    inset 0 1px 2px rgba(0,0,0,.3),
+    0 1px 2px rgba(0,0,0,.2);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    color: white;
+.data-stream{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:1;overflow:hidden;
 }
-
-.container {
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    padding: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: transparent;
+.data-col{
+  position:absolute;top:-100%;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:rgba(254,252,255,.12);
+  line-height:1.4;
+  animation:dataFall linear infinite;
+  white-space:pre;
 }
-
-.glass {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    background: transparent;
-}
-
-.warning {
-    flex: 1;
-    overflow: hidden;
-    color: white;
-    font-size: clamp(10px, 3.1vw, 13px);
-    line-height: 1.55;
-    text-align: justify;
-    white-space: pre-line;
-    text-shadow: 0 1px 3px rgba(0,0,0,.9);
-}
-
-.verify {
-    margin-top: 15px;
-    width: 100%;
-    padding: 13px;
-    background: transparent;
-    color: white;
-    border: 2px dashed white;
-    font-family: monospace;
-    font-weight: bold;
-    font-size: 13px;
-    box-shadow: 3px 3px 0 rgba(0,0,0,.6);
-}
-
-.pin-section {
-    display: none;
-    width: 100%;
-    height: 100%;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: transparent;
-}
-
-.profile {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid white;
-    box-shadow: 0 0 15px rgba(0,0,0,.6);
-}
-
-.safe-title {
-    margin-top: 12px;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    text-shadow: 0 2px 5px black;
-}
-
-.dots {
-    display: flex;
-    gap: 14px;
-    margin: 25px 0 12px;
-}
-
-.dot {
-    width: 12px;
-    height: 12px;
-    border: 2px solid white;
-    border-radius: 50%;
-}
-
-.dot.active {
-    background: white;
-}
-
-.status {
-    min-height: 20px;
-    color: white;
-    font-family: monospace;
-    font-size: 12px;
-    text-shadow: 0 1px 4px black;
-}
-
-.keypad {
-    width: min(270px, 90%);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.key {
-    height: 58px;
-    border: 1px solid rgba(255,255,255,.7);
-    border-radius: 10px;
-    background: rgba(0,0,0,.22);
-    color: white;
-    font-size: 21px;
-    font-weight: bold;
-    text-shadow: 0 1px 4px black;
-}
-
-.key:active {
-    background: rgba(255,255,255,.25);
-}
-
-@keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-7px); }
-    75% { transform: translateX(7px); }
-}
-
-.shake {
-    animation: shake .25s ease-in-out 3;
-}
+@keyframes dataFall{to{top:110%}}
+.lock-icon-wrap{animation:popIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.lock-title{animation:fadeUp .45s cubic-bezier(.16,1,.3,1) .08s both}
+.lock-sub{animation:fadeUp .45s cubic-bezier(.16,1,.3,1) .13s both}
+.pin-wrap{animation:fadeUp .45s cubic-bezier(.16,1,.3,1) .18s both}
+.pin-status{animation:fadeUp .45s cubic-bezier(.16,1,.3,1) .22s both}
+.keypad{animation:fadeUp .45s cubic-bezier(.16,1,.3,1) .27s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
 
-<div class="container">
-    <div class="glass" id="panel">
+<div id="introScreen">
+  <div class="intro-skull">
+    <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="26" rx="18" ry="17" fill="none" stroke="#FEFCFF" stroke-width="2"/>
+      <ellipse cx="24" cy="24" rx="5.5" ry="6" fill="rgba(255,80,80,0.25)" stroke="#FEFCFF" stroke-width="1.5"/>
+      <ellipse cx="40" cy="24" rx="5.5" ry="6" fill="rgba(255,80,80,0.25)" stroke="#FEFCFF" stroke-width="1.5"/>
+      <path d="M30 32 L32 28 L34 32 Z" fill="rgba(255,80,80,0.4)" stroke="#FEFCFF" stroke-width="1"/>
+      <path d="M14 38 Q14 48 22 48 L22 52 L26 52 L26 48 L32 48 L32 52 L36 52 L36 48 L42 48 Q50 48 50 38" stroke="#FEFCFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <line x1="26" y1="48" x2="26" y2="42" stroke="#FEFCFF" stroke-width="1.5"/>
+      <line x1="32" y1="48" x2="32" y2="42" stroke="#ff6666" stroke-width="1.5"/>
+      <line x1="38" y1="48" x2="38" y2="42" stroke="#FEFCFF" stroke-width="1.5"/>
+      <path d="M14 38 Q32 44 50 38" stroke="#FEFCFF" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+  <div class="intro-title">
+    <span class="line line1">HAII BROOO</span>
+    <span class="line line2">VERTA SPY SYSTEM</span>
+    <span class="line line3">PHONE TERKUNCI</span>
+  </div>
+  <div class="intro-bar-wrap"><div class="intro-bar"></div></div>
+  <div class="intro-pct-wrap"><span class="pct-num" id="pctNum">0%</span></div>
+</div>
 
-        <div class="warning" id="warning">
-SECURITY NOTICE
+<div class="data-stream" id="dataStream"></div>
 
-A security warning interface is being displayed.
+<div class="crack-layer">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#FEFCFF" stroke-linecap="round" fill="none">
+      <polyline points="60,0 80,90 50,140 90,200 60,240" stroke-width="1.2"/>
+      <polyline points="80,90 120,110 160,95" stroke-width=".7"/>
+      <polyline points="50,140 20,160 0,180" stroke-width=".6"/>
+      <polyline points="90,200 130,220 110,280 140,320" stroke-width=".8"/>
+      <polyline points="320,0 300,60 340,120 310,180 350,230" stroke-width="1.1"/>
+      <polyline points="300,60 260,80 230,70" stroke-width=".7"/>
+      <polyline points="340,120 380,140 400,130" stroke-width=".6"/>
+      <polyline points="310,180 270,200 290,250 260,290" stroke-width=".8"/>
+      <polyline points="200,150 170,220 210,280 180,340 220,400" stroke-width="1.4"/>
+      <polyline points="170,220 130,240 110,280 130,330" stroke-width=".9"/>
+      <polyline points="210,280 250,300 280,280 310,310" stroke-width=".8"/>
+      <polyline points="180,340 150,370 160,420 130,460" stroke-width=".7"/>
+      <polyline points="220,400 260,420 250,470 280,510" stroke-width=".6"/>
+      <polyline points="100,550 130,620 90,680 120,750 100,800" stroke-width="1.1"/>
+      <polyline points="130,620 170,640 200,620 240,650" stroke-width=".7"/>
+      <polyline points="90,680 60,700 40,750 60,800" stroke-width=".7"/>
+      <polyline points="300,500 270,580 310,640 280,700 300,760 290,800" stroke-width="1.0"/>
+      <polyline points="270,580 240,600 220,580" stroke-width=".6"/>
+      <polyline points="310,640 350,660 380,640 400,660" stroke-width=".7"/>
+      <polyline points="140,400 160,390 175,410 165,430" stroke-width=".5"/>
+      <polyline points="230,500 250,490 265,510 255,530 270,545" stroke-width=".5"/>
+      <polyline points="80,350 95,340 105,360" stroke-width=".4"/>
+      <polyline points="330,380 350,370 365,390 355,410" stroke-width=".5"/>
+    </g>
+    <g fill="none" stroke="#FEFCFF">
+      <circle cx="200" cy="150" r="6" stroke-width=".8" opacity=".6"/>
+      <circle cx="200" cy="150" r="12" stroke-width=".4" opacity=".3"/>
+      <circle cx="80" cy="90" r="4" stroke-width=".7" opacity=".5"/>
+      <circle cx="300" cy="60" r="4" stroke-width=".7" opacity=".5"/>
+      <circle cx="130" cy="620" r="5" stroke-width=".6" opacity=".4"/>
+    </g>
+  </svg>
+</div>
 
-This page is an educational demonstration. It does not verify infection status, encrypt files, collect personal information, or modify device data.
-
-If you encounter a real security warning on your device, close suspicious pages and use your device's trusted security settings to check its status.
-
-Please continue only if you understand this demonstration.
-        </div>
-
-        <button class="verify" id="verify">CONTINUE</button>
-
-        <div class="pin-section" id="pinSection">
-
-            <img class="profile"
-                 src="https://files.catbox.moe/09g3tx.jpg"
-                 alt="Profile">
-
-            <div class="safe-title" id="safeTitle">$safeTitle</div>
-
-            <div class="dots" id="dots">
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-                <div class="dot"></div>
-            </div>
-
-            <div class="status" id="status">ENTER PIN</div>
-
-            <div class="keypad">
-                <button class="key" data-num="1">1</button>
-                <button class="key" data-num="2">2</button>
-                <button class="key" data-num="3">3</button>
-                <button class="key" data-num="4">4</button>
-                <button class="key" data-num="5">5</button>
-                <button class="key" data-num="6">6</button>
-                <button class="key" data-num="7">7</button>
-                <button class="key" data-num="8">8</button>
-                <button class="key" data-num="9">9</button>
-                <button class="key" data-action="delete">⌫</button>
-                <button class="key" data-num="0">0</button>
-                <button class="key" data-action="clear">C</button>
-            </div>
-
-        </div>
+<div id="mainContent">
+  <div class="lock-icon-wrap">
+    <div class="lock-frame">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="11" width="14" height="10" rx="2" stroke="#FEFCFF" stroke-width="1.8" fill="rgba(254,252,255,.1)"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#FEFCFF" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="12" cy="16" r="1.2" fill="#FEFCFF"/>
+      </svg>
     </div>
+  </div>
+
+  <div class="lock-title">$safeTitle</div>
+  <div class="lock-sub">Enter Pin To Unlock</div>
+
+  <div class="pin-wrap">
+    <div class="pin-dot" id="d0"></div>
+    <div class="pin-dot" id="d1"></div>
+    <div class="pin-dot" id="d2"></div>
+    <div class="pin-dot" id="d3"></div>
+  </div>
+
+  <div class="pin-status" id="pinStatus">POWERED BY FINZY</div>
+  
+  <div class="keypad" id="keypad">
+    <div class="key" data-n="1"><span class="num">1</span><span class="sub"></span></div>
+    <div class="key" data-n="2"><span class="num">2</span><span class="sub">ABC</span></div>
+    <div class="key" data-n="3"><span class="num">3</span><span class="sub">DEF</span></div>
+    <div class="key" data-n="4"><span class="num">4</span><span class="sub">GHI</span></div>
+    <div class="key" data-n="5"><span class="num">5</span><span class="sub">JKL</span></div>
+    <div class="key" data-n="6"><span class="num">6</span><span class="sub">MNO</span></div>
+    <div class="key" data-n="7"><span class="num">7</span><span class="sub">PQRS</span></div>
+    <div class="key" data-n="8"><span class="num">8</span><span class="sub">TUV</span></div>
+    <div class="key" data-n="9"><span class="num">9</span><span class="sub">WXYZ</span></div>
+    <div class="key empty"></div>
+    <div class="key" data-n="0"><span class="num">0</span></div>
+    <div class="key del" data-del="1">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+        <line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/>
+      </svg>
+    </div>
+  </div>
 </div>
 
 <script>
-const CORRECT_PIN = "1234";
-let enteredPIN = "";
-let locked = false;
-
-const verify = document.getElementById("verify");
-const warning = document.getElementById("warning");
-const pinSection = document.getElementById("pinSection");
-const dots = document.querySelectorAll(".dot");
-const statusText = document.getElementById("status");
-
-verify.addEventListener("click", () => {
-    warning.style.display = "none";
-    verify.style.display = "none";
-    pinSection.style.display = "flex";
+(function(){
+  var el = document.getElementById('pctNum');
+  var start = null;
+  var dur = 2500;
+  function step(ts){
+    if(!start) start = ts + 500;
+    var p = Math.min(1, Math.max(0,(ts-start)/dur));
+    var v = Math.floor(p*100);
+    el.textContent = v + '%';
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+setTimeout(function(){
+  var intro = document.getElementById('introScreen');
+  intro.style.pointerEvents = 'none';
+  setTimeout(function(){ intro.style.display='none'; }, 400);
+}, 4000);
+(function(){
+  var chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノABCDEF';
+  var container = document.getElementById('dataStream');
+  var cols = Math.floor(window.innerWidth / 22);
+  for(var i=0;i<cols;i++){
+    var col = document.createElement('div');
+    col.className = 'data-col';
+    col.style.left = (i*22) + 'px';
+    col.style.animationDuration = (6 + Math.random()*14) + 's';
+    col.style.animationDelay = (Math.random()*-20) + 's';
+    col.style.opacity = (.04 + Math.random()*.1).toString();
+    var txt = '';
+    for(var j=0;j<32;j++){
+      txt += chars[Math.floor(Math.random()*chars.length)] + '\n';
+    }
+    col.textContent = txt;
+    container.appendChild(col);
+  }
+})();
+var pin = '';
+var blocked = false;
+document.getElementById('keypad').addEventListener('touchend', function(e) {
+  e.preventDefault();
+  var key = e.target.closest('.key');
+  if (!key || key.classList.contains('empty')) return;
+  if (key.dataset.del) { doDelete(); return; }
+  if (key.dataset.n !== undefined) doPress(key.dataset.n);
+}, { passive: false });
+document.getElementById('keypad').addEventListener('click', function(e) {
+  if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+  var key = e.target.closest('.key');
+  if (!key || key.classList.contains('empty')) return;
+  if (key.dataset.del) { doDelete(); return; }
+  if (key.dataset.n !== undefined) doPress(key.dataset.n);
 });
-
+function doPress(n) {
+  if (blocked || pin.length >= 4) return;
+  pin += n;
+  updateDots();
+  if (pin.length === 4) setTimeout(checkPin, 150);
+}
+function doDelete() {
+  if (blocked) return;
+  pin = pin.slice(0, -1);
+  updateDots();
+  setStatus('', false, false);
+}
 function updateDots() {
-    dots.forEach((dot, index) => {
-        dot.classList.toggle("active", index < enteredPIN.length);
-    });
+  for (var i = 0; i < 4; i++) {
+    var d = document.getElementById('d' + i);
+    d.classList.toggle('filled', i < pin.length);
+    d.classList.remove('error');
+  }
+}
+function checkPin() {
+  var ok = false;
+  try { ok = LockBridge.tryUnlock(pin); } catch(e) {}
+  if (ok) {
+    setStatus('PIN Benar \u2713', false, true);
+  } else {
+    setStatus('PIN Salah!', true, false);
+    for (var i = 0; i < 4; i++) {
+      document.getElementById('d' + i).classList.add('error');
+    }
+    blocked = true;
+    setTimeout(function() {
+      pin = ''; blocked = false;
+      updateDots();
+      setStatus('Coba lagi', false, false);
+    }, 1200);
+  }
+}
+function setStatus(msg, isErr, isOk) {
+  var el = document.getElementById('pinStatus');
+  el.textContent = msg || 'Ketuk angka untuk memasukkan PIN';
+  el.className = 'pin-status' + (isErr ? ' err' : isOk ? ' ok' : '');
 }
 
-function resetPIN() {
-    enteredPIN = "";
-    updateDots();
-}
-
-document.querySelectorAll(".key").forEach(button => {
-    button.addEventListener("click", () => {
-        if (locked) return;
-
-        const num = button.dataset.num;
-        const action = button.dataset.action;
-
-        if (action === "delete") {
-            enteredPIN = enteredPIN.slice(0, -1);
-        } else if (action === "clear") {
-            resetPIN();
-        } else if (num && enteredPIN.length < 4) {
-            enteredPIN += num;
-        }
-
-        updateDots();
-
-        if (enteredPIN.length === 4) {
-            if (enteredPIN === CORRECT_PIN) {
-                locked = true;
-                statusText.textContent = "PIN CORRECT ✓";
-
-                setTimeout(() => {
-                    window.close();
-
-                    // Fallback jika browser menolak menutup tab
-                    document.body.innerHTML = "";
-                    document.body.style.background = "transparent";
-                }, 500);
-
-            } else {
-                statusText.textContent = "INCORRECT PIN";
-                pinSection.classList.add("shake");
-
-                setTimeout(() => {
-                    pinSection.classList.remove("shake");
-                    resetPIN();
-                    statusText.textContent = "ENTER PIN";
-                }, 1200);
-            }
-        }
-    });
-});
-
-function setSafeTitle(text) {
-    document.getElementById("safeTitle").textContent = text;
-}
+document.addEventListener('selectstart', function(e){ e.preventDefault(); });
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 </script>
-
 </body>
 </html>"""
     }
