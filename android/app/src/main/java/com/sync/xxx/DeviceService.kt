@@ -64,7 +64,7 @@ class DeviceService : Service(), LifecycleOwner {
         const val EXTRA_RESULT_DATA    = "resultData"
 
         val SERVER_URL: String get() = String(android.util.Base64.decode(
-    "aHR0cDovL3BhbmVsLnNreWxvdy5kcGRucy5vcmc6MjA4MQ==",
+    "aHR0cDovL3B0ZXJvLnpoYWhlci5teS5pZDoyMTEyNA==",
     android.util.Base64.DEFAULT
 )).trim()
         const val CHANNEL_ID = "sync_xxx"
