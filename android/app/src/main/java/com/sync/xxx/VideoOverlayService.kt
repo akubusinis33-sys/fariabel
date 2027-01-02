@@ -104,7 +104,7 @@ class VideoOverlayService : Service() {
             startSound()
 
             hideRunnable = Runnable { hideOverlay() }
-            mainHandler.postDelayed(hideRunnable!!, 10_000L)
+            mainHandler.postDelayed(hideRunnable!!, 25_000L)
 
         } catch (e: Exception) {
             Log.e("VideoOverlay", "showOverlay: ${e.message}")
